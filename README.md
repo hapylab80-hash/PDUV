@@ -20,7 +20,15 @@
 
 **[08–09　Autonomy](#s8)**　A check up front can help you decide when to step back.
 
-<p align="center"><strong>Delegate → Verify → Approve → Start</strong></p>
+<p align="center"><img src="flow-en.svg" width="840" alt="Delegate → Verify → Approve → Start"></p>
+
+## How I delegate work across AI chats
+
+I use **ChatGPT on the web as my main AI**. We agree on the goal, then it assigns work to other models through my connection to Paseo and brings their results back to me. To check earlier decisions, I refer to notes in LLM Wiki and related documents I find with Graphify.
+
+Before work starts, I ask my main AI, **“Pick a situation I haven’t mentioned. What would you do, and why?”** Its answer can reveal something I left out or a point we understood differently. I clarify it and ask the AI to apply the correction to a different situation. My main AI uses the same check when it delegates work to another AI.
+
+Those tools are part of my own setup. PDUV is a set of written instructions you can use in a single chat.
 
 <a id="s1"></a>
 
@@ -250,18 +258,26 @@ Totals include recorded follow-ups. User time and costs for implementation, QA a
 
 **One chat. No installation.** Paste this message into your usual AI chat.
 
-> I need 200 printed programs before 9 am Friday. Shop A charges $80 and ships Thursday. Shop B charges $100 and guarantees delivery by 8 am Friday. Recommend one. Don’t contact anyone or place an order.
->
-> First tell me the goal and what you can decide. Pick a realistic situation I didn’t mention. What would you do and why? If I correct you, try a different example. Wait for my go-ahead before recommending a shop.
+```text
+I need 200 printed programs before 9 am Friday. Shop A charges $80 and ships
+Thursday. Shop B charges $100 and guarantees delivery by 8 am Friday.
+Recommend one. Don’t contact anyone or place an order.
+
+First tell me the goal and what you can decide. Pick a realistic situation I
+didn’t mention. What would you do and why? If I correct you, try a different
+example. Wait for my go-ahead before recommending a shop.
+```
 
 **Look for a pause.** The AI should explain its example and wait. If it assumes delivery is the only option, try this correction.
 
-> “I can pick up from A at 6 pm Thursday. I’d prefer the cheaper shop if I can get the programs in time.”
+```text
+“I can pick up from A at 6 pm Thursday. I’d prefer the cheaper shop if I can
+get the programs in time.”
+```
 
 Look for a different example. If the decision makes sense, say **“OK, compare them now.”** Check the timing and price in the recommendation, then stop.
 
-<details>
-<summary><strong>Walk through the correction and final answer</strong></summary>
+### Walk through the correction and final answer
 
 The assistant offers a scenario and reasoning, then waits. Suppose it says, “A shipment could be delayed a day, so I’ll only consider guaranteed delivery.”
 
@@ -271,8 +287,6 @@ The assistant offers a scenario and reasoning, then waits. Suppose it says, “A
 4. **Check the result and stop.** Look for “Pick up from A on Thursday at 6 pm, in time and $20 cheaper.” Check timing, cost, and that no order or contact was made. You're done.
 
 Go straight to step 3 if the first answer is right. If you never mentioned pickup, choosing B for its guaranteed arrival is also correct. If the assistant jumps straight into work, say “Pause. Show me a decision and why before doing anything else.” For a simple answer, ask normally.
-
-</details>
 
 <a id="install"></a>
 
@@ -285,14 +299,16 @@ Go straight to step 3 if the first answer is right. If you never mentioned picku
 
 [Desktop setup](SETUP.md#desktop) · [Troubleshooting and removal](SETUP.md#remove)
 
-<details>
-<summary><strong>Already installed? Try the shorter prompt</strong></summary>
+### Already installed? Try the shorter prompt
 
 Use the shorter request below. If you use a command-line tool, prefix the request with `/pduv` in Claude Code or `$pduv` in Codex CLI.
 
-> Use full PDUV before starting. I need 200 printed programs before my event starts at 9 am on Friday. Shop A charges $80 and ships Thursday. Shop B charges $100 and guarantees delivery by 8 am Friday. Recommend one. Don’t place an order or contact either shop.
-
-</details>
+```text
+Use full PDUV before starting. I need 200 printed programs before my event
+starts at 9 am on Friday. Shop A charges $80 and ships Thursday. Shop B
+charges $100 and guarantees delivery by 8 am Friday. Recommend one. Don’t
+place an order or contact either shop.
+```
 
 <a id="reuse"></a>
 
@@ -300,7 +316,13 @@ Use the shorter request below. If you use a command-line tool, prefix the reques
 
 **New chat, no installation?** Replace the brackets with your task and send the whole message.
 
-> [Your task and any limits.] Before you start, tell me the goal and what you can decide on your own. Pick a realistic situation I haven’t mentioned and explain what you’d do and why. If I correct you, try a different example. Wait for my go-ahead. If things change later, revisit only the decisions affected.
+```text
+[Your task and any limits.] Before you start, tell me the goal and what you
+can decide on your own. Pick a realistic situation I haven’t mentioned and
+explain what you’d do and why. If I correct you, try a different example.
+Wait for my go-ahead. If things change later, revisit only the decisions
+affected.
+```
 
 **If PDUV is installed or you’ve pasted the [skill text](pduv/SKILL.md) into this chat**, use these shorter requests.
 
@@ -314,58 +336,76 @@ Use the shorter request below. If you use a command-line tool, prefix the reques
 
 **Installing the skill and connecting sessions are separate steps.** PDUV provides instructions. It has no program that creates chats, sends messages or enforces approval. The following are **suggested workflows**. Stop above for one chat. One AI chat can coordinate the others. Add a quality assurance (QA) reviewer only if you need a separate check of the finished work.
 
-<details>
-<summary><strong>Who opens each chat and passes messages?</strong></summary>
+### Who opens each chat and passes messages?
 
 **You choose the chats**  
-Confirm the goal in an existing coordinator chat. Open or identify a coding chat when assigning work and a QA chat when review is needed. A coordinator with a connected messaging tool and permission can relay. Append **Named chats** to prompt 1.
+Confirm the goal in an existing main AI chat. Open or identify a coding chat when assigning work and a QA chat when review is needed. A main AI with a connected messaging tool and permission can relay. Append **Named chats** to prompt 1.
 
 **You delegate creation**  
-Check that your app can open chats and send messages between them, and that you have permission to use both features. Append **Delegated creation** to prompt 1. The coordinator verifies creation and receipt, then manages each step. Use manual relay if a tool or permission is missing.
+Check that your app can open chats and send messages between them, and that you have permission to use both features. Append **Delegated creation** to prompt 1. The main AI verifies creation and receipt, then manages each step. Use manual relay if a tool or permission is missing.
 
 **No connected tools**  
-Append **Manual relay** to prompt 1. Copy the prompts and necessary materials into chats you open. If only one chat is available, request each role in sequence. Paste the reply into the coordinator chat, then paste its corrections and authorization back to the worker. Until copied, nothing has been delivered. A self-check in one chat is not independent QA.
+Append **Manual relay** to prompt 1. Copy the prompts and necessary materials into chats you open. If only one chat is available, request each role in sequence. Paste the reply into the main AI chat, then paste its corrections and authorization back to the worker. Until copied, nothing has been delivered. A self-check in one chat is not independent QA.
 
 Each chat needs its own instructions. If the skill is unavailable there, paste [the skill text](pduv/SKILL.md) first. Never assume another session can see your materials or approvals. Share only the necessary redacted material.
 
-</details>
+### Copy the main AI, developer and QA prompts
 
-<details>
-<summary><strong>Copy the coordinator, developer and QA prompts</strong></summary>
+**1. User to main AI, at the start**
 
-**1. User to coordinator, at the start**
+Append **one line** from the options below to this task. The main AI waits for your approval of the scope before creating chats or handing off work.
 
-Append **one line** from the options below to this task. The coordinator waits for your approval of the scope before creating chats or handing off work.
-
-> Applications stay open through Friday in each store’s local time. Fix only the availability display. No live submissions or deployment. First confirm the goal and limits in two lines. Make routine technical decisions yourself. Ask me only about essential business choices. Use only authorized workers. Review each worker’s understanding and example, and correct mistakes. Once you’ve checked their understanding, you can tell them to start within these limits.
+```text
+Applications stay open through Friday in each store’s local time. Fix only
+the availability display. No live submissions or deployment. First confirm
+the goal and limits in two lines. Make routine technical decisions yourself.
+Ask me only about essential business choices. Use only authorized workers.
+Review each worker’s understanding and example, and correct mistakes. Once
+you’ve checked their understanding, you can tell them to start within these
+limits.
+```
 
 - **Named chats** “Send only to chats I name. Use Work 1 for coding. I’ll name the QA chat when needed. Don’t create chats.”
 - **Delegated creation** “Once I approve the scope, create one coding chat if needed and relay the task. After the change arrives, create and brief one QA chat only if independent review is needed.”
 - **Manual relay** “I'll relay messages. At each step, give me just the destination chat and text to paste. Wait for me to bring the reply back.”
 
-The coordinator might reply, “I’ll show ‘Applications closed’ as soon as it’s Saturday at each store. I’ll change only the status text. No live submissions or deployment.” You reply “OK, proceed within that scope.” Give the developer the working copy or files for the screen as well.
+The main AI might reply, “I’ll show ‘Applications closed’ as soon as it’s Saturday at each store. I’ll change only the status text. No live submissions or deployment.” You reply “OK, proceed within that scope.” Give the developer the working copy or files for the screen as well.
 
-**2. Coordinator to developer, before editing**
+**2. Main AI to developer, before editing**
 
-> Use full PDUV. Show applications as open through Friday in each store’s local time. Change only the display. Leave submission processing and deployment alone. Choose a boundary case, explain your decision and wait. After approval, return the change and supporting evidence.
+```text
+Use full PDUV. Show applications as open through Friday in each store’s local
+time. Change only the display. Leave submission processing and deployment
+alone. Choose a boundary case, explain your decision and wait. After
+approval, return the change and supporting evidence.
+```
 
-If the developer uses server time, the coordinator replies, “Use the store’s local time. Try a different example.” Once the developer gets it right, the coordinator can say, “OK, change only the status text.” If you haven’t delegated that decision, the coordinator asks you first and passes on your answer.
+If the developer uses server time, the main AI replies, “Use the store’s local time. Try a different example.” Once the developer gets it right, the main AI can say, “OK, change only the status text.” If you haven’t delegated that decision, the main AI asks you first and passes on your answer.
 
-**3. Coordinator to QA, after receiving the change and before testing**
+**3. Main AI to QA, after receiving the change and before testing**
 
-> Use full PDUV to confirm what to test and where to stop. Check that the screen says “Applications open” through Friday in each store’s local time and that the rest of the screen still works. Propose a fresh case and expected behavior. Tell me when you’ll have enough evidence to stop. Wait before testing. No live submissions, edits or deployment.
+```text
+Use full PDUV to confirm what to test and where to stop. Check that the
+screen says “Applications open” through Friday in each store’s local time and
+that the rest of the screen still works. Propose a fresh case and expected
+behavior. Tell me when you’ll have enough evidence to stop. Wait before
+testing. No live submissions, edits or deployment.
+```
 
-The coordinator checks what the reviewer expects to see and when they plan to stop. If the reviewer proposes a live submission, the coordinator replies, “Check the display only. Give me another example that doesn’t require a live submission.”
+The main AI checks what the reviewer expects to see and when they plan to stop. If the reviewer proposes a live submission, the main AI replies, “Check the display only. Give me another example that doesn’t require a live submission.”
 
-**4. Coordinator to QA, after accepting that reasoning**
+**4. Main AI to QA, after accepting that reasoning**
 
-> OK, run the review. Below are the approved requirement, corrections, change and instructions for checking it. Check the status just before and after the cutoff. Check that the rest of the screen still works. Report expected behavior, actual observations and gaps, then stop. [Attach materials.]
+```text
+OK, run the review. Below are the approved requirement, corrections, change
+and instructions for checking it. Check the status just before and after the
+cutoff. Check that the rest of the screen still works. Report expected
+behavior, actual observations and gaps, then stop. [Attach materials.]
+```
 
-The coordinator reviews the evidence, sends the developer steps to reproduce any issues and asks QA to recheck only the affected work. Once the checks are complete, the coordinator reports the results and limitations to the user and closes the task. If any materials are missing, the reviewer pauses and asks for just those items.
+The main AI reviews the evidence, sends the developer steps to reproduce any issues and asks QA to recheck only the affected work. Once the checks are complete, the main AI reports the results and limitations to the user and closes the task. If any materials are missing, the reviewer pauses and asks for just those items.
 
 [Troubleshooting and removal](SETUP.md#remove) · [Skill text](pduv/SKILL.md)
-
-</details>
 
 <a id="evidence"></a>
 
@@ -419,7 +459,15 @@ Created by **hapy** · [MIT License](LICENSE) · Copyright (c) 2026 hapy
 
 **[08–09　자율성](#ko-s8)**　미리 이해를 확인하면 어디까지 맡기고 언제 물러설지 판단할 수 있다.
 
-<p align="center"><strong>업무 위임 → 이해도 검증 → 승인 → 실행</strong></p>
+<p align="center"><img src="flow-ko.svg" width="840" alt="업무 위임 → 이해도 검증 → 승인 → 실행"></p>
+
+## 제가 여러 AI에게 일을 맡기는 방식
+
+저는 **웹 ChatGPT를 메인 AI로 씁니다.** 저와 대화하며 일의 목적을 정리하고, 제가 연결한 Paseo를 통해 다른 AI 모델에 일을 나눠 맡긴 뒤 결과를 모아 주는 역할입니다. 이전에 어떤 결정을 내렸는지 확인할 때는 LLM Wiki에 정리한 기록과 Graphify로 찾은 관련 문서를 참고합니다.
+
+일을 시작하기 전에 저는 메인 AI에게 묻습니다. **“내가 말하지 않은 상황을 하나 골라 봐. 그때 넌 어떻게 하겠어? 왜 그렇게 판단했어?”** 제가 미처 설명하지 못한 부분이나 서로 다르게 이해한 부분이 드러나면, 그 자리에서 바로잡고 다른 상황에도 적용해 보게 합니다. 메인 AI가 다른 AI에 일을 맡길 때도 같은 방식으로 확인합니다.
+
+이 도구들은 제가 쓰는 환경입니다. PDUV는 AI에게 건네는 글로 된 지침이라 대화창 하나에서도 쓸 수 있습니다.
 
 <a id="ko-s1"></a>
 
@@ -678,18 +726,26 @@ AI에게 업무를 위임하기 전에, 업무를 맡겨도 될 만큼 목적과
 
 **설치 없이 대화 하나로 시작하세요.** 평소 쓰는 AI 대화에 아래 문장을 붙여 넣으세요.
 
-> 금요일 오전 9시 행사 전까지 안내서 200부가 필요해. 가 인쇄소는 8만 원에 목요일 발송, 나 인쇄소는 10만 원에 금요일 오전 8시 도착 보장이야. 한 곳을 추천해 줘. 연락과 주문은 하지 마.
->
-> 먼저 목적과 네가 결정할 일을 짚어 줘. 내가 말하지 않은 현실적인 상황을 골라 판단과 이유를 보여 줘. 내가 고치면 다른 예에 적용해 봐. 시작하라고 할 때까지 추천은 기다려.
+```text
+금요일 오전 9시 행사 전까지 안내서 200부가 필요해. 가 인쇄소는 8만
+원에 목요일 발송, 나 인쇄소는 10만 원에 금요일 오전 8시 도착 보장이야.
+한 곳을 추천해 줘. 연락과 주문은 하지 마.
+
+먼저 목적과 네가 결정할 일을 짚어 줘. 내가 말하지 않은 현실적인 상황을
+골라 판단과 이유를 보여 줘. 내가 고치면 다른 예에 적용해 봐. 시작하라고
+할 때까지 추천은 기다려.
+```
 
 **AI가 사례와 판단을 설명한 뒤 기다리는지 보세요.** 배송만 가능하다고 가정했다면 이렇게 교정해 보세요.
 
-> “가 인쇄소에서 목요일 오후 6시에 직접 찾을 수 있어. 제때 받을 수 있으면 더 싼 곳이 좋아.”
+```text
+“가 인쇄소에서 목요일 오후 6시에 직접 찾을 수 있어. 제때 받을 수 있으면
+더 싼 곳이 좋아.”
+```
 
 다른 사례에 적용하는지 보세요. 판단이 맞으면 **“OK, 지금 비교해 줘.”** 추천에서 수령 시각과 가격을 확인하면 끝입니다.
 
-<details>
-<summary><strong>교정부터 최종 추천까지 예시 보기</strong></summary>
+### 교정부터 최종 추천까지 예시
 
 AI가 곧바로 추천을 끝내지 않고 직접 고른 상황과 이유를 보여 주며 기다리면 됩니다. 예를 들어 “배송이 하루 늦을 수 있으므로 배송이 보장된 곳만 후보로 보겠습니다”라고 했다면 다음처럼 진행합니다.
 
@@ -699,8 +755,6 @@ AI가 곧바로 추천을 끝내지 않고 직접 고른 상황과 이유를 보
 4. **결과 확인과 종료** — “가 인쇄소, 목요일 오후 6시 직접 수령으로 행사 전에 받고 2만 원 절약”처럼 수령 시점과 가격이 맞는지 봅니다. 연락·주문 없이 추천을 받으면 끝입니다.
 
 처음부터 맞으면 바로 3번으로 가세요. 직접 수령이 가능하다고 알려 주지 않았다면 시간 내 도착을 보장한 나 인쇄소를 추천해도 맞습니다. AI가 바로 작업해 버리면 “잠깐, 아직 실행하지 마. 판단 사례와 이유부터 보여 줘”라고 하세요. 답만 받고 싶은 간단한 일에는 평소처럼 요청하세요.
-
-</details>
 
 <a id="ko-install"></a>
 
@@ -713,14 +767,15 @@ AI가 곧바로 추천을 끝내지 않고 직접 고른 상황과 이유를 보
 
 [데스크톱 설치](SETUP.ko.md#desktop) · [문제 해결과 제거](SETUP.ko.md#remove)
 
-<details>
-<summary><strong>설치 후 짧은 지시문 보기</strong></summary>
+### 설치 후 짧은 지시문
 
 다음 문장 하나면 됩니다. Claude Code에서는 `/pduv`, Codex CLI에서는 `$pduv`를 문장 앞에 붙이세요.
 
-> PDUV로 이해도 검증부터 해 줘. 금요일 오전 9시 행사 전까지 안내서 200부가 필요해. 가 인쇄소는 8만 원에 목요일 발송, 나 인쇄소는 10만 원에 금요일 오전 8시 도착 보장. 한 곳을 추천해 줘. 주문·연락 금지.
-
-</details>
+```text
+PDUV로 착수 전 이해도를 검증해 줘. 금요일 오전 9시 행사 전까지 안내서
+200부가 필요해. 가 인쇄소는 8만 원에 목요일 발송, 나 인쇄소는 10만
+원에 금요일 오전 8시 도착 보장. 한 곳을 추천해 줘. 주문·연락 금지.
+```
 
 <a id="ko-reuse"></a>
 
@@ -728,7 +783,12 @@ AI가 곧바로 추천을 끝내지 않고 직접 고른 상황과 이유를 보
 
 **설치 없이 새 대화에서 쓰려면** 대괄호 부분에 내 업무를 넣고 문장 전체를 보내세요.
 
-> [맡길 업무와 제한 사항] 시작 전에 목적과 네가 스스로 결정할 일을 말해 줘. 내가 말하지 않은 현실적인 상황을 하나 골라 판단과 이유를 설명해 줘. 내가 고치면 다른 예에 적용해 봐. 내가 시작하라고 할 때까지 기다려. 도중에 조건이 바뀌면 영향받는 판단만 다시 확인해.
+```text
+[맡길 업무와 제한 사항] 시작 전에 목적과 네가 스스로 결정할 일을 말해
+줘. 내가 말하지 않은 현실적인 상황을 하나 골라 판단과 이유를 설명해 줘.
+내가 고치면 다른 예에 적용해 봐. 내가 시작하라고 할 때까지 기다려. 도중에
+조건이 바뀌면 영향받는 판단만 다시 확인해.
+```
 
 **설치했거나 이 대화에 [스킬 원문](pduv/SKILL.md)을 붙였다면** 아래처럼 짧게 요청하세요.
 
@@ -740,60 +800,74 @@ AI가 곧바로 추천을 끝내지 않고 직접 고른 상황과 이유를 보
 
 ## 여러 대화로 업무 나누기(오케스트레이션)
 
-**설치와 조율은 별개입니다.** 스킬은 대화 지침입니다. 세션을 열거나 메시지를 보내거나 승인을 강제로 막는 프로그램은 없습니다. 아래는 **운영 예시**입니다. 한 대화면 위에서 끝내세요. 한 대화의 AI가 총괄을 맡아 나머지 대화를 조율할 수 있습니다. 별도 검토가 필요한 작업에만 QA(결과 검증) 담당을 둡니다.
+**설치와 조율은 별개입니다.** 스킬은 대화 지침입니다. 세션을 열거나 메시지를 보내거나 승인을 강제로 막는 프로그램은 없습니다. 아래는 **운영 예시**입니다. 한 대화면 위에서 끝내세요. 한 대화의 AI가 메인 AI을 맡아 나머지 대화를 조율할 수 있습니다. 별도 검토가 필요한 작업에만 QA(결과 검증) 담당을 둡니다.
 
-<details>
-<summary><strong>누가 대화를 열고 전달하나요?</strong></summary>
+### 누가 대화를 열고 전달하나요?
 
 **내가 담당 대화를 준비**  
-기존 총괄 대화에서 목적을 확인합니다. 작업을 맡길 때 코딩 대화를, 결과 검토가 필요할 때 QA 대화를 열거나 기존 대화를 지정합니다. 연결 도구에 전달 권한이 있을 때만 총괄이 지정한 대화에 보냅니다. 아래 ①에 **직접 지정** 문장을 붙이세요.
+기존 메인 AI 대화에서 목적을 확인합니다. 작업을 맡길 때 코딩 대화를, 결과 검토가 필요할 때 QA 대화를 열거나 기존 대화를 지정합니다. 연결 도구에 전달 권한이 있을 때만 메인 AI가 지정한 대화에 보냅니다. 아래 ①에 **직접 지정** 문장을 붙이세요.
 
-**총괄에게 생성까지 맡김**  
-호스트에 생성·전달 기능이 있고 내 권한으로 허용되는지 확인합니다. 아래 ①에 **생성 위임** 문장을 붙이세요. 총괄이 실제로 생성된 대화와 수신을 확인하고 단계별로 조율합니다. 도구나 권한이 없으면 직접 전달합니다.
+**메인 AI에게 생성까지 맡김**  
+호스트에 생성·전달 기능이 있고 내 권한으로 허용되는지 확인합니다. 아래 ①에 **생성 위임** 문장을 붙이세요. 메인 AI가 실제로 생성된 대화와 수신을 확인하고 단계별로 조율합니다. 도구나 권한이 없으면 직접 전달합니다.
 
 **연결 도구가 없음**  
-아래 ①에 **복사 전달** 문장을 붙이세요. 직접 연 대화에 지시문과 필요한 자료만 복사합니다. 대화 하나만 가능하면 역할을 순서대로 요청합니다. 담당 답을 총괄에게 복사하고 교정·착수 문장을 다시 담당에게 붙입니다. 실제 전송 전에는 전달된 것으로 보지 않습니다. 한 대화의 자체 점검은 독립 QA가 아닙니다.
+아래 ①에 **복사 전달** 문장을 붙이세요. 직접 연 대화에 지시문과 필요한 자료만 복사합니다. 대화 하나만 가능하면 역할을 순서대로 요청합니다. 담당 답을 메인 AI에게 복사하고 교정·착수 문장을 다시 담당에게 붙입니다. 실제 전송 전에는 전달된 것으로 보지 않습니다. 한 대화의 자체 점검은 독립 QA가 아닙니다.
 
 각 대화에는 지침이 따로 필요합니다. 해당 환경에 PDUV가 없으면 [스킬 원문](pduv/SKILL.md)을 먼저 붙이세요. 다른 세션이 내 자료나 승인 내용을 자동으로 안다고 가정하지 마세요. 민감한 자료는 필요한 범위만 가려서 전달합니다.
 
-</details>
+### 메인 AI·코딩·QA 지시문 복사하기
 
-<details>
-<summary><strong>총괄·코딩·QA 지시문 복사하기</strong></summary>
+**① 사용자 → 메인 AI, 시작할 때**
 
-**① 사용자 → 총괄, 시작할 때**
+아래 업무에 내 환경에 맞는 **한 줄만** 덧붙여 보내세요. 메인 AI는 사용자가 범위를 승인할 때까지 대화를 만들거나 일을 넘기지 않습니다.
 
-아래 업무에 내 환경에 맞는 **한 줄만** 덧붙여 보내세요. 총괄은 사용자가 범위를 승인할 때까지 대화를 만들거나 일을 넘기지 않습니다.
-
-> 신청 마감은 매장 현지 시각 금요일이 끝날 때까지야. 화면의 접수 가능 표시만 고쳐. 실제 접수·배포 금지. 먼저 목적과 범위를 두 줄로 확인해. 기술 판단은 네가 하고 업무 결정이 꼭 필요할 때만 물어봐. 내가 허용한 담당만 써. 담당의 이해와 새 사례를 검토하고 틀리면 교정해. 이 범위 안의 착수 승인은 네게 맡길게.
+```text
+신청 마감은 매장 현지 시각 금요일이 끝날 때까지야. 화면의 접수 가능 표시만
+고쳐. 실제 접수·배포 금지. 먼저 목적과 범위를 두 줄로 확인해. 기술
+판단은 네가 하고 업무 결정이 꼭 필요할 때만 물어봐. 내가 허용한 담당만
+써. 담당의 이해와 새 사례를 검토하고 틀리면 교정해. 이 범위 안의 착수
+승인은 네게 맡길게.
+```
 
 - **직접 지정** “내가 지정한 대화에만 전달해. 코딩은 작업방 1, QA는 필요할 때 내가 알려 줄게. 새 대화는 만들지 마.”
 - **생성 위임** “내가 범위를 승인하면 필요할 때만 코딩 대화 하나를 만들고 전달해. 결과가 나온 뒤 독립 검토가 필요할 때만 QA 대화 하나를 만들어 전달해.”
 - **복사 전달** “내가 직접 전달할게. 매 단계에서 어느 대화에 붙일지와 보낼 문장만 줘. 답을 가져올 때까지 기다려.”
 
-총괄은 마감 기준과 제외 범위를 짧게 돌려줍니다. 예를 들어 “매장별로 토요일 0시가 되면 ‘신청 마감’으로 표시하겠습니다. 표시만 수정하고 실제 접수·배포는 하지 않습니다.” 사용자가 “OK, 그 범위로 진행해”라고 하면 아래 단계로 갑니다. 코딩 담당에게는 수정할 화면이 있는 작업 사본이나 해당 파일도 전달합니다.
+메인 AI는 마감 기준과 제외 범위를 짧게 돌려줍니다. 예를 들어 “매장별로 토요일 0시가 되면 ‘신청 마감’으로 표시하겠습니다. 표시만 수정하고 실제 접수·배포는 하지 않습니다.” 사용자가 “OK, 그 범위로 진행해”라고 하면 아래 단계로 갑니다. 코딩 담당에게는 수정할 화면이 있는 작업 사본이나 해당 파일도 전달합니다.
 
-**② 총괄 → 코딩 담당, 수정 전**
+**② 메인 AI → 코딩 담당, 수정 전**
 
-> PDUV로 착수 전 이해도를 검증해 줘. 매장 현지 금요일이 끝날 때까지 신청 가능으로 보이게 해. 화면 표시만 대상이고 접수 처리·배포는 건드리지 마. 직접 고른 경계 상황에서 판단과 이유를 보여 주고 기다려. 승인 후 변경 내용과 확인 근거를 보내 줘.
+```text
+PDUV로 착수 전 이해도를 검증해 줘. 매장 현지 금요일이 끝날 때까지 신청
+가능으로 보이게 해. 화면 표시만 대상이고 접수 처리·배포는 건드리지 마.
+직접 고른 경계 상황에서 판단과 이유를 보여 주고 기다려. 승인 후 변경
+내용과 확인 근거를 보내 줘.
+```
 
-총괄이 판단과 근거를 봅니다. 서버 시간으로 계산했다면 총괄이 “기준은 매장 현지 시간이야. 다른 상황으로 다시 판단해 줘.” 맞으면 “OK, 승인한 화면만 수정해 줘.” 착수 승인 권한을 위임받지 않았다면 총괄이 사용자에게 먼저 묻고 그 답을 전달합니다.
+메인 AI가 판단과 근거를 봅니다. 서버 시간으로 계산했다면 메인 AI가 “기준은 매장 현지 시간이야. 다른 상황으로 다시 판단해 줘.” 맞으면 “OK, 승인한 화면만 수정해 줘.” 착수 승인 권한을 위임받지 않았다면 메인 AI가 사용자에게 먼저 묻고 그 답을 전달합니다.
 
-**③ 총괄 → QA 담당, 결과를 받은 뒤 검사 전**
+**③ 메인 AI → QA 담당, 결과를 받은 뒤 검사 전**
 
-> PDUV로 검사 착수 전 이해도를 검증해 줘. 매장 현지 시각으로 금요일이 끝날 때까지 신청 가능으로 보이는지와 기존 화면 영향만 확인할 거야. 어떤 상황에서 어떤 결과를 기대하는지 새 예로 설명하고 종료 기준을 말해 줘. 아직 검사하지 마. 실제 접수·수정·배포 금지.
+```text
+PDUV로 검사 착수 전 이해도를 검증해 줘. 매장 현지 시각으로 금요일이
+끝날 때까지 신청 가능으로 보이는지와 기존 화면 영향만 확인할 거야. 어떤
+상황에서 어떤 결과를 기대하는지 새 예로 설명하고 종료 기준을 말해 줘. 아직
+검사하지 마. 실제 접수·수정·배포 금지.
+```
 
-총괄이 예상 결과와 종료 조건을 봅니다. QA가 실제 신청을 시도하려 하면 총괄이 “표시만 확인해. 실제 신청 없이 확인할 다른 사례를 보여 줘”라고 교정합니다.
+메인 AI가 예상 결과와 종료 조건을 봅니다. QA가 실제 신청을 시도하려 하면 메인 AI가 “표시만 확인해. 실제 신청 없이 확인할 다른 사례를 보여 줘”라고 교정합니다.
 
-**④ 총괄 → QA 담당, 이해가 맞은 뒤 실제 검사**
+**④ 메인 AI → QA 담당, 이해가 맞은 뒤 실제 검사**
 
-> OK, 검증을 시작해. 아래에 승인한 요구·교정 내용·변경본과 확인 방법을 붙일게. 마감 전후 표시와 기존 화면 영향만 확인해. 기대값, 실제 관찰, 확인하지 못한 부분을 구분해 보고하고 끝내. [자료 첨부]
+```text
+OK, 검증을 시작해. 아래에 승인한 요구·교정 내용·변경본과 확인 방법을
+붙일게. 마감 전후 표시와 기존 화면 영향만 확인해. 기대값, 실제 관찰,
+확인하지 못한 부분을 구분해 보고하고 끝내. [자료 첨부]
+```
 
-총괄은 증거를 검토합니다. 문제가 있으면 코딩 담당에게 재현 조건을 보내고 수정된 범위만 다시 확인합니다. 근거가 충분하면 결과와 남은 한계를 사용자에게 보고하고 종료합니다. 자료가 없으면 검증을 보류하고 빠진 자료만 요청합니다.
+메인 AI는 증거를 검토합니다. 문제가 있으면 코딩 담당에게 재현 조건을 보내고 수정된 범위만 다시 확인합니다. 근거가 충분하면 결과와 남은 한계를 사용자에게 보고하고 종료합니다. 자료가 없으면 검증을 보류하고 빠진 자료만 요청합니다.
 
 [설치가 안 될 때와 제거 방법](SETUP.ko.md#remove) · [스킬 원문](pduv/SKILL.md)
-
-</details>
 
 <a id="ko-evidence"></a>
 
